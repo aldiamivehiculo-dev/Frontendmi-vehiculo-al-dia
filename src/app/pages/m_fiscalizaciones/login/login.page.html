@@ -1,0 +1,40 @@
+<ion-content class="login-fiscalizador">
+
+  <div class="header">
+    <h1>Fiscalizador</h1>
+    <p>Acceso autorizado</p>
+  </div>
+
+  <div class="form-box">
+
+    <!-- INPUT EMAIL -->
+    <ion-input
+      name="email"
+      label="Correo institucional"
+      label-placement="floating"
+      type="email"
+      [(ngModel)]="email">
+    </ion-input>
+
+    <!-- INPUT PASSWORD -->
+    <ion-input
+      name="password"
+      label="Contraseña"
+      label-placement="floating"
+      type="password"
+      [(ngModel)]="password">
+    </ion-input>
+
+    <!-- BOTÓN LOGIN -->
+    <ion-button expand="block"
+                (click)="loginFiscalizador()"
+                [disabled]="loading">
+      {{ loading ? "Validando..." : "Ingresar" }}
+    </ion-button>
+
+    <!-- ERROR -->
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  </div>
+
+</ion-content>

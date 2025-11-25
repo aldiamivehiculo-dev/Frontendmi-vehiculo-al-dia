@@ -1,0 +1,41 @@
+/* Fondo general (igual que home) */
+.home-background {
+  --background: #e5e7eb;
+}
+
+/* Contenedor */
+.container {
+  padding: 16px;
+}
+
+/* Inputs */
+ion-item.input-item {
+  --background: white;
+  --border-radius: 10px;
+  --padding-start: 10px;
+  margin-bottom: 12px;
+}
+
+/* Texto dentro del ion-input */
+ion-input {
+  color: #000 !important;   /* ← AHORA SÍ SE VE */
+}
+
+/* Labels */
+.label {
+  font-weight: 600;
+  margin-left: 4px;
+  color: #333;
+}
+
+/* Botón principal */
+.save-btn {
+  margin-top: 20px;
+  --background: #1e40af;
+  --border-radius: 10px;
+}
+
+/* Botón cancelar */
+ion-button {
+  margin-top: 10px;
+}

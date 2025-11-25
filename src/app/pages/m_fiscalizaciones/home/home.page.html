@@ -1,0 +1,33 @@
+<ion-content class="fiscalizador-home">
+
+  <div class="header">
+    <h1>Panel Fiscalizador</h1>
+    <p>Acceso autorizado</p>
+  </div>
+
+  <div class="actions">
+
+    <!-- BOTÓN ESCANEAR QR -->
+    <ion-button expand="block" size="large" (click)="irScanner()">
+      <ion-icon name="search-outline" slot="start"></ion-icon>
+      ESCANEAR QR DE VEHÍCULO
+    </ion-button>
+
+    <!-- BOTÓN HISTORIAL -->
+    <ion-button 
+      expand="block" 
+      class="btn-secondary" 
+      routerLink="/fiscalizador/historial">
+      <ion-icon name="document-text-outline" slot="start"></ion-icon>
+      HISTORIAL DE FISCALIZACIONES
+    </ion-button>
+
+    <!-- BOTÓN CERRAR SESIÓN -->
+    <ion-button expand="block" color="danger" (click)="logout()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      CERRAR SESIÓN
+    </ion-button>
+
+  </div>
+
+</ion-content>

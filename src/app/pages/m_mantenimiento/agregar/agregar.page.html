@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Agregar mantenimiento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-card>
+    <ion-card-content>
+
+      <form [formGroup]="form">
+
+        <!-- DESCRIPCIÓN -->
+        <ion-item>
+          <ion-label position="stacked">Descripción</ion-label>
+          <ion-input 
+            formControlName="descripcion" 
+            placeholder="Ej: Cambio de aceite, afinamiento...">
+          </ion-input>
+        </ion-item>
+
+        <!-- KILOMETRAJE -->
+        <ion-item>
+          <ion-label position="stacked">Kilometraje</ion-label>
+          <ion-input 
+            type="number"
+            formControlName="kilometraje"
+            placeholder="Ej: 140000">
+          </ion-input>
+        </ion-item>
+
+        <!-- FECHA -->
+        <ion-item>
+          <ion-label position="stacked">Fecha</ion-label>
+          <ion-input 
+            type="date"
+            formControlName="fecha">
+          </ion-input>
+        </ion-item>
+
+        <!-- COSTO -->
+        <ion-item>
+          <ion-label position="stacked">Costo (CLP)</ion-label>
+          <ion-input 
+            type="number"
+            formControlName="costo"
+            placeholder="Ej: 45000">
+          </ion-input>
+        </ion-item>
+
+        <!-- BOTÓN GUARDAR -->
+        <ion-button 
+          expand="block" 
+          color="primary" 
+          (click)="registrar()"
+          [disabled]="form.invalid"
+          style="margin-top: 20px;">
+          Registrar mantenimiento
+        </ion-button>
+
+      </form>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

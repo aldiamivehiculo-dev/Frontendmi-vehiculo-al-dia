@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Subir Documento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="container">
+
+  <form [formGroup]="form" (ngSubmit)="subirDocumento()">
+
+    <ion-item>
+      <ion-label>Tipo</ion-label>
+      <ion-select formControlName="tipo" (ionChange)="onTipoChange()">
+        <ion-select-option *ngFor="let t of tipos" [value]="t.id">
+          {{ t.nombre }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Patente</ion-label>
+      <ion-select formControlName="vehiculo">
+        <ion-select-option *ngFor="let v of vehiculos" [value]="v.id">
+          {{ v.patente }} - {{ v.alias }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item *ngIf="form.value.tipo === 'rt' || form.value.tipo === 'so' || form.value.tipo === 'pc'">
+      <ion-label position="stacked">Fecha de vencimiento</ion-label>
+      <ion-input type="date" formControlName="fecha_vencimiento"></ion-input>
+    </ion-item>
+
+    <div class="file-box">
+      <ion-button expand="block" color="medium" (click)="fileInput.click()">
+        Seleccionar archivo
+      </ion-button>
+
+      <input
+        #fileInput
+        type="file"
+        accept=".pdf,.jpg,.jpeg,.png"
+        (change)="onFileSelected($event)"
+        style="display: none;"
+      />
+
+      <p *ngIf="selectedFile" class="archivo-seleccionado">
+        Archivo seleccionado: {{ selectedFile.name }}
+      </p>
+    </div>
+
+    <ion-button expand="block" type="submit" color="success">
+      SUBIR DOCUMENTO
+    </ion-button>
+
+  </form> 
+
+</ion-content>

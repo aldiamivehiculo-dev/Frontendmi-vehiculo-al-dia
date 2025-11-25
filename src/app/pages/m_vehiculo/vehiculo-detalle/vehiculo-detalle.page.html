@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Detalle Vehículo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-background">
+  <div class="container">
+
+    <div class="info-card">
+      <h2>{{ alias || patente }}</h2>
+      <p><b>Patente:</b> {{ patente }}</p>
+      <p><b>Marca:</b> {{ marca }}</p>
+      <p><b>Modelo:</b> {{ modelo }}</p>
+      <p><b>Año:</b> {{ anio }}</p>
+    </div>
+
+    <label class="label">Alias</label>
+    <ion-item class="input-item" lines="none">
+      <ion-input [(ngModel)]="alias"></ion-input>
+    </ion-item>
+
+    <label class="label">Color</label>
+    <ion-item class="input-item" lines="none">
+      <ion-input [(ngModel)]="color"></ion-input>
+    </ion-item>
+
+    <label class="label">Tipo</label>
+    <ion-item class="input-item" lines="none">
+      <ion-select [(ngModel)]="tipo">
+        <ion-select-option value="auto">Auto</ion-select-option>
+        <ion-select-option value="camioneta">Camioneta</ion-select-option>
+        <ion-select-option value="moto">Moto</ion-select-option>
+        <ion-select-option value="camion">Camión</ion-select-option>
+        <ion-select-option value="bus">Bus</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- BOTÓN: Ver documentos del vehículo -->
+    <ion-button expand="block" color="secondary" class="docs-btn" (click)="irDocumentos()">
+      Ver Documentos del Vehículo
+    </ion-button>
+
+    <!-- 🛠️ BOTÓN NUEVO: Ver Mantenimientos -->
+    <ion-button expand="block" color="tertiary" class="mante-btn" (click)="irMantenimientos()">
+      🛠️ Ver Mantenimientos
+    </ion-button>
+
+    <ion-button expand="block" class="save-btn" (click)="guardarCambios()">
+      Guardar cambios
+    </ion-button>
+
+    <ion-button expand="block" color="danger" class="delete-btn" (click)="confirmarEliminar()">
+      Eliminar vehículo
+    </ion-button>
+
+    <ion-button fill="clear" (click)="volver()">
+      Volver
+    </ion-button>
+
+  </div>
+</ion-content>

@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Editar mantenimiento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-card>
+    <ion-card-content>
+
+      <form [formGroup]="form">
+
+        <!-- DESCRIPCIÓN -->
+        <ion-item>
+          <ion-label position="stacked">Descripción</ion-label>
+          <ion-input 
+            formControlName="descripcion"
+            placeholder="Descripción del servicio"
+          ></ion-input>
+        </ion-item>
+
+        <!-- KILOMETRAJE -->
+        <ion-item>
+          <ion-label position="stacked">Kilometraje</ion-label>
+          <ion-input
+            type="number"
+            formControlName="kilometraje"
+          ></ion-input>
+        </ion-item>
+
+        <!-- FECHA -->
+        <ion-item>
+          <ion-label position="stacked">Fecha</ion-label>
+          <ion-input
+            type="date"
+            formControlName="fecha"
+          ></ion-input>
+        </ion-item>
+
+        <!-- COSTO -->
+        <ion-item>
+          <ion-label position="stacked">Costo (CLP)</ion-label>
+          <ion-input
+            type="number"
+            formControlName="costo"
+          ></ion-input>
+        </ion-item>
+
+        <!-- BOTÓN ACTUALIZAR -->
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="actualizar()"
+          [disabled]="form.invalid"
+          style="margin-top: 20px;"
+        >
+          Actualizar mantenimiento
+        </ion-button>
+
+      </form>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

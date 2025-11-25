@@ -1,0 +1,42 @@
+<ion-content class="hist-bg">
+
+  <div class="contenedor">
+
+    <h1 class="titulo">Historial de Fiscalizaciones</h1>
+
+    <!-- CARGANDO -->
+    <div *ngIf="cargando" class="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando historial...</p>
+    </div>
+
+    <!-- LISTA -->
+    <div *ngIf="!cargando && historial.length > 0" class="lista">
+
+      <div class="card" *ngFor="let h of historial">
+        <h3>Fiscalización #{{ h.id }}</h3>
+        <p><b>Fecha:</b> {{ h.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+
+        <p *ngIf="h.fiscalizador">
+          <b>Fiscalizador:</b> {{ h.fiscalizador.nombre }} ({{ h.fiscalizador.rut }})
+        </p>
+
+        <p *ngIf="h.observacion">
+          <b>Observación:</b> {{ h.observacion }}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- NO DATA -->
+    <div *ngIf="!cargando && historial.length === 0" class="no-data">
+      <p>No hay registros de fiscalizaciones.</p>
+    </div>
+
+    <ion-button expand="block" class="btn-volver" (click)="volver()">
+      Volver al Panel
+    </ion-button>
+
+  </div>
+
+</ion-content>

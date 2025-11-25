@@ -1,0 +1,53 @@
+/* Fondo suave */
+.list-background {
+  --background: linear-gradient(to bottom, #e6e9f0, #eef1f5);
+  padding: 10px;
+}
+
+/* Botón agregar */
+.btn-agregar {
+  margin: 10px 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+  background: #1f6bff;
+}
+
+/* Tarjeta del vehículo */
+.vehiculo-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0px 3px 8px rgba(0,0,0,0.12);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+/* Animación al pasar encima */
+.vehiculo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.18);
+}
+
+/* Ícono */
+.vehiculo-icon ion-icon {
+  font-size: 40px;
+  color: #1f6bff;
+}
+
+/* Info */
+.vehiculo-info h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: bold;
+  color: #222;
+}
+
+.vehiculo-info p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #555;
+}

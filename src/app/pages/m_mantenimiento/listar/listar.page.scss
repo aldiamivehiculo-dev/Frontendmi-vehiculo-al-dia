@@ -1,0 +1,41 @@
+.empty-state {
+  text-align: center;
+  margin-top: 30%;
+  padding: 20px;
+}
+
+.empty-icon {
+  font-size: 60px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.card-mant {
+  margin: 10px;
+  border-radius: 14px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.desc p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #444;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+ion-fab-button {
+  --border-radius: 50%;
+  --box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}

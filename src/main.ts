@@ -1,14 +1,33 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
-import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
-
-import { routes } from './app/app.routes';
+import { importProvidersFrom } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideIonicAngular } from '@ionic/angular/standalone';
 import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
+
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthInterceptor } from './app/interceptors/auth.interceptor';
+import { Capacitor } from '@capacitor/core';
+import { IonicStorageModule } from '@ionic/storage-angular';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    provideRouter(routes),
     provideIonicAngular(),
-    provideRouter(routes, withPreloading(PreloadAllModules)),
+
+    // ⬇⬇⬇ AQUI ESTA EL STORAGE ⬇⬇⬇
+    importProvidersFrom(IonicStorageModule.forRoot()),
+
+    importProvidersFrom(HttpClientModule),
+    
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
   ],
 });
+
+if (Capacitor.getPlatform() === 'web') {
+  console.warn("Modo Web: los plugins nativos serán ignorados");
+}

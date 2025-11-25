@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi Vehículo al Día</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-background">
+
+  <div class="dashboard-container">
+
+    <!-- Vehículos -->
+    <div class="card" (click)="go('/tabs/vehiculos')">
+      <ion-icon name="car-outline"></ion-icon>
+      <p>Vehículos</p>
+    </div>
+
+    <!-- Documentos -->
+    <div class="card" (click)="go('/tabs/documento-subir')">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <p>Documentos</p>
+    </div>
+
+    <!-- Acceso Controlado -->
+    <div class="card" (click)="go('/tabs/accesos-lista')">
+      <ion-icon name="qr-code-outline"></ion-icon>
+      <p>Acceso Controlado</p>
+    </div>
+
+    <!-- talleres-->
+    <div class="card" (click)="go('/tabs/talleres')">
+      <ion-icon name="map-outline"></ion-icon>
+      <p>Talleres Cercanos</p>
+    </div>
+
+
+    <!-- Notificaciones -->
+    <div class="card" (click)="go('/notificaciones')">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <p>Notificaciones</p>
+    </div>
+
+  </div>
+
+</ion-content>

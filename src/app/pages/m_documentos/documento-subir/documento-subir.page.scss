@@ -1,0 +1,42 @@
+.container {
+  padding: 20px;
+}
+
+.file-box {
+  margin: 20px 0;
+  padding: 20px;
+  border: 2px dashed #6c6c6c;
+  border-radius: 12px;
+  text-align: center;
+  background: #fafafa;
+}
+
+.file-label {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.archivo-seleccionado {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.container {
+  padding: 20px;
+}
+
+.file-box {
+  margin: 20px 0;
+  padding: 10px;
+}
+
+.archivo-seleccionado {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #eee;
+}

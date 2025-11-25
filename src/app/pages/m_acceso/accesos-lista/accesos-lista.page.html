@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Accesos Generados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="loading" class="loading-text">Cargando...</div>
+
+  <div *ngFor="let a of accesos" class="card">
+
+    <div class="card-header">
+      <h2>{{ a.vehiculo_patente }}</h2>
+
+      <span class="estado" [ngClass]="esVigente(a)">
+        {{ esVigente(a) | titlecase }}
+      </span>
+    </div>
+
+    <div class="card-body">
+
+      <p><strong>Creado:</strong> {{ a.created_at | date:'short' }}</p>
+      <p><strong>Expira:</strong> {{ a.expires_at | date:'short' }}</p>
+
+      <p *ngIf="a.is_prestamo">
+        <strong>Préstamo a:</strong> {{ a.receptor_nombre }} ({{ a.receptor_rut }})
+      </p>
+
+    </div>
+
+    <div class="card-actions">
+
+      <ion-button 
+      expand="block" 
+      color="primary"
+      [routerLink]="['/tabs/acceso-ver', a.id]"
+>
+      Ver QR
+    </ion-button>
+
+
+      <ion-button expand="block" color="danger" fill="outline"
+                  (click)="revocar(a)">
+        Revocar
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,86 @@
+<ion-content class="resultado-bg">
+
+  <div class="contenedor">
+
+    <!-- CARGANDO -->
+    <div *ngIf="cargando" class="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando datos del vehículo...</p>
+    </div>
+
+    <!-- ERROR -->
+    <div *ngIf="error" class="error-box">
+      <p>{{ error }}</p>
+      <ion-button expand="block" color="danger" (click)="volver()">
+        Volver
+      </ion-button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div *ngIf="data" class="data-box">
+
+      <h1 class="titulo">Resultado de Fiscalización</h1>
+
+      <!-- VEHÍCULO -->
+      <div class="vehiculo-card">
+        <h2 class="patente">{{ data.vehiculo.patente }}</h2>
+        <p><b>Marca:</b> {{ data.vehiculo.marca }}</p>
+        <p><b>Modelo:</b> {{ data.vehiculo.modelo }}</p>
+        <p><b>Año:</b> {{ data.vehiculo.anio }}</p>
+        <p><b>Color:</b> {{ data.vehiculo.color }}</p>
+      </div>
+
+      <!-- ADVERTENCIAS -->
+      <div class="warn-box" *ngIf="data.advertencias?.length > 0">
+        <h3>⚠️ Advertencias</h3>
+        <ul>
+          <li *ngFor="let w of data.advertencias">{{ w }}</li>
+        </ul>
+      </div>
+
+      <!-- DOCUMENTOS -->
+      <h3 class="subtitulo">Documentos del Vehículo</h3>
+
+      <div class="docs-container">
+
+        <!-- PERMISO DE CIRCULACIÓN -->
+        <div class="doc-card" *ngIf="data.documentos.pc">
+          <h4>Permiso de Circulación (PC)</h4>
+          <p>Vence: {{ data.documentos.pc.fecha_vencimiento }}</p>
+          <ion-button expand="block" color="secondary"
+                      (click)="verPDF(data.documentos.pc.id)">
+            Ver PDF
+          </ion-button>
+        </div>
+
+        <!-- SOAP -->
+        <div class="doc-card" *ngIf="data.documentos.so">
+          <h4>SOAP</h4>
+          <p>Vence: {{ data.documentos.so.fecha_vencimiento }}</p>
+          <ion-button expand="block" color="secondary"
+                      (click)="verPDF(data.documentos.so.id)">
+            Ver PDF
+          </ion-button>
+        </div>
+
+        <!-- REVISIÓN TÉCNICA -->
+        <div class="doc-card" *ngIf="data.documentos.rt">
+          <h4>Revisión Técnica</h4>
+          <p>Vence: {{ data.documentos.rt.fecha_vencimiento }}</p>
+          <ion-button expand="block" color="secondary"
+                      (click)="verPDF(data.documentos.rt.id)">
+            Ver PDF
+          </ion-button>
+        </div>
+
+      </div>
+
+      <ion-button expand="block" class="volver-btn" (click)="volver()">
+        Volver al Panel
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

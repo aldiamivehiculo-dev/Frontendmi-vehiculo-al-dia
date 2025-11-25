@@ -1,0 +1,94 @@
+/* Fondo suave */
+.home-background {
+  --background: linear-gradient(to bottom, #e6e9f0, #eef1f5);
+  padding: 16px;
+}
+
+/* Contenedor general */
+.container {
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  padding-bottom: 20px;
+}
+
+/* Tarjeta con información del vehículo */
+.info-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  margin-bottom: 20px;
+}
+
+.info-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.info-card p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+/* Etiquetas de campos */
+.label {
+  font-weight: 600;
+  margin-left: 6px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Inputs */
+.input-item {
+  --background: #ffffff;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  box-shadow: 0px 3px 8px rgba(0,0,0,0.10);
+}
+
+ion-input, ion-select {
+  font-size: 15px;
+}
+
+/* Botones */
+.save-btn {
+  --background: #1f6bff;
+  margin-top: 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+}
+
+.delete-btn {
+  margin-top: 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+}
+
+ion-button[fill="clear"] {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #1f6bff;
+  font-size: 14px;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .info-card h2 {
+    font-size: 20px;
+  }
+
+  .info-card p {
+    font-size: 14px;
+  }
+
+  ion-input, ion-select {
+    font-size: 14px;
+  }
+}

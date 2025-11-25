@@ -1,0 +1,75 @@
+<ion-content class="perfil-background">
+
+  <div class="center-container">
+
+    <!-- ICONO -->
+    <div class="icon-wrapper">
+      <ion-icon class="perfil-icon" name="person-circle-outline"></ion-icon>
+    </div>
+
+    <h1 class="title">Mi Perfil</h1>
+    <p class="subtitle">Gestiona tu información personal</p>
+
+    <div class="perfil-card">
+
+      <!-- NOMBRE -->
+      <label class="label">Nombre</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="nombre"></ion-input>
+      </ion-item>
+
+      <!-- APELLIDOS -->
+      <label class="label">Apellidos</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="apellidos"></ion-input>
+      </ion-item>
+
+      <!-- EMAIL (solo lectura) -->
+      <label class="label">Correo</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [value]="email" readonly></ion-input>
+      </ion-item>
+
+      <!-- RUT (solo lectura) -->
+      <label class="label">RUT</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [value]="rut" readonly></ion-input>
+      </ion-item>
+
+      <!-- FECHA NACIMIENTO -->
+      <label class="label">Fecha de nacimiento</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="date" [(ngModel)]="fecha_nacimiento"></ion-input>
+      </ion-item>
+
+      <!-- RESIDENCIA -->
+      <label class="label">Residencia</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="residencia"></ion-input>
+      </ion-item>
+
+      <!-- TELEFONO -->
+      <label class="label">Teléfono</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="number" [(ngModel)]="telefono"></ion-input>
+      </ion-item>
+
+      <!-- BOTÓN GUARDAR -->
+      <ion-button expand="block" class="save-btn" (click)="guardarCambios()">
+        Guardar Cambios
+      </ion-button>
+
+      <!-- ACCIONES SECUNDARIAS -->
+      <ion-button fill="clear" class="small-btn" (click)="cambiarPassword()">
+        Cambiar contraseña
+      </ion-button>
+
+      <ion-button fill="clear" class="danger-btn" (click)="eliminarCuenta()">
+        Eliminar cuenta
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

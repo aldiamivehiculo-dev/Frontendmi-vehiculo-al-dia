@@ -1,0 +1,55 @@
+.loading-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #ccc;
+}
+
+.card {
+  background: #ffffff15;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0px 4px 12px #00000020;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h2 {
+  font-size: 1.3rem;
+  margin: 0;
+  color: white;
+}
+
+.estado {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+  font-size: 0.8rem;
+}
+
+.estado.vigente {
+  background: #2ecc71;
+}
+
+.estado.expirado {
+  background: #e67e22;
+}
+
+.estado.revocado {
+  background: #e74c3c;
+}
+
+.card-body p {
+  margin: 6px 0;
+  color: #ddd;
+}
+
+.card-actions ion-button {
+  margin-top: 10px;
+}

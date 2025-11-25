@@ -1,0 +1,114 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Documentos del Vehículo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo ion-padding">
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    Cargando información...
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="!loading && data?.error" class="card">
+    <h2 class="estado expirado">Acceso no válido</h2>
+    <p class="dato">{{ data.message }}</p>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <ng-container *ngIf="!loading && data && !data.error">
+
+    <div class="card">
+
+      <!-- QR -->
+      <div class="qr-box" *ngIf="data.qr_base64">
+        <img 
+          [src]="'data:image/png;base64,' + data.qr_base64"
+          class="qr-img"
+        >
+      </div>
+
+      <!-- ESTADO -->
+      <div class="estado" [ngClass]="estadoColor()">
+        {{ estadoTexto() }}
+      </div>
+
+      <!-- VEHÍCULO -->
+      <h2 class="patente">
+        {{ data.vehiculo.patente }}
+      </h2>
+
+      <p class="dato"><strong>Marca:</strong> {{ data.vehiculo.marca }}</p>
+      <p class="dato"><strong>Modelo:</strong> {{ data.vehiculo.modelo }}</p>
+      <p class="dato"><strong>Color:</strong> {{ data.vehiculo.color }}</p>
+
+      <!-- PRESTAMO -->
+      <ng-container *ngIf="data.prestamo">
+        <div class="prestamo-box">
+          <p><strong>Préstamo autorizado a:</strong></p>
+          <p>{{ data.prestamo.receptor_nombre }} ({{ data.prestamo.receptor_rut }})</p>
+        </div>
+      </ng-container>
+
+      <!-- DOCUMENTOS -->
+      <h3 class="subtitulo">Documentos Disponibles</h3>
+
+      <div class="docs">
+
+        <!-- PERMISO DE CIRCULACIÓN -->
+        <div class="doc-item">
+          <p><strong>Permiso de Circulación</strong></p>
+
+          <ng-container *ngIf="data.documentos.pc; else noPc">
+            <p>Vence: {{ data.documentos.pc.fecha_vencimiento }}</p>
+            <a [href]="data.documentos.pc.archivo" target="_blank">
+              Ver documento
+            </a>
+          </ng-container>
+
+          <ng-template #noPc>
+            <p>No disponible</p>
+          </ng-template>
+        </div>
+
+        <!-- SOAP -->
+        <div class="doc-item">
+          <p><strong>SOAP</strong></p>
+
+          <ng-container *ngIf="data.documentos.so; else noSo">
+            <p>Vence: {{ data.documentos.so.fecha_vencimiento }}</p>
+            <a [href]="data.documentos.so.archivo" target="_blank">
+              Ver documento
+            </a>
+          </ng-container>
+
+          <ng-template #noSo>
+            <p>No disponible</p>
+          </ng-template>
+        </div>
+
+        <!-- REVISION TÉCNICA -->
+        <div class="doc-item">
+          <p><strong>Revisión Técnica</strong></p>
+
+          <ng-container *ngIf="data.documentos.rt; else noRt">
+            <p>Vence: {{ data.documentos.rt.fecha_vencimiento }}</p>
+            <a [href]="data.documentos.rt.archivo" target="_blank">
+              Ver documento
+            </a>
+          </ng-container>
+
+          <ng-template #noRt>
+            <p>No disponible</p>
+          </ng-template>
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</ion-content>

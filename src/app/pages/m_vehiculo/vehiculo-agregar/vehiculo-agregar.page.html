@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Agregar Vehículo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-background">
+  <div class="container">
+
+    <!-- 🟦 INGRESAR PATENTE -->
+    <label class="label">Patente</label>
+    <ion-item class="input-item" lines="none">
+      <ion-input placeholder="Ej: GHBW71" [(ngModel)]="patente"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="save-btn" (click)="verificarPatente()">
+      Verificar Patente
+    </ion-button>
+
+    <!-- 🟩 FORMULARIO AUTOCOMPLETADO/EDITABLE -->
+    <div *ngIf="mostrarCampos">
+
+      <label class="label">Alias</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="alias"></ion-input>
+      </ion-item>
+
+      <label class="label">Marca</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="marca"></ion-input>
+      </ion-item>
+
+      <label class="label">Modelo</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="modelo"></ion-input>
+      </ion-item>
+
+      <label class="label">Año</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="number" [(ngModel)]="anio"></ion-input>
+      </ion-item>
+
+      <label class="label">Color</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input [(ngModel)]="color"></ion-input>
+      </ion-item>
+
+      <label class="label">Tipo</label>
+      <ion-item class="input-item" lines="none">
+        <ion-select [(ngModel)]="tipo">
+          <ion-select-option value="auto">Auto</ion-select-option>
+          <ion-select-option value="camioneta">Camioneta</ion-select-option>
+          <ion-select-option value="moto">Moto</ion-select-option>
+          <ion-select-option value="camion">Camión</ion-select-option>
+          <ion-select-option value="bus">Bus</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-button expand="block" class="save-btn" (click)="guardar()">
+        Guardar Vehículo
+      </ion-button>
+
+    </div>
+
+    <ion-button fill="clear" (click)="volver()">
+      Cancelar
+    </ion-button>
+
+  </div>
+</ion-content>

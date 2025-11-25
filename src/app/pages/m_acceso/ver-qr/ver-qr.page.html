@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Detalle del Acceso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding fondo">
+
+  <div *ngIf="loading" class="loading">Cargando acceso...</div>
+
+  <ng-container *ngIf="!loading && acceso">
+
+    <!-- TARJETA PRINCIPAL -->
+    <div class="card">
+
+      <!-- QR -->
+      <div class="qr-box" *ngIf="acceso.qr_base64">
+        <img 
+          [src]="'data:image/png;base64,' + acceso.qr_base64" 
+          class="qr-img"
+        >
+      </div>
+
+      <!-- ESTADO -->
+      <div class="estado" [ngClass]="estadoColor()">
+        {{ estadoTexto() }}
+      </div>
+
+      <h2 class="patente">{{ acceso.vehiculo_patente }}</h2>
+
+      <!-- DATOS -->
+      <p class="dato">
+        <strong>Creado:</strong> {{ acceso.created_at | date:'dd/MM/yy, HH:mm' }}
+      </p>
+
+      <p class="dato">
+        <strong>Expira:</strong> {{ acceso.expires_at | date:'dd/MM/yy, HH:mm' }}
+      </p>
+
+      <!-- PRÉSTAMO -->
+      <ng-container *ngIf="acceso.is_prestamo">
+        <div class="prestamo-box">
+          <p><strong>Préstamo a:</strong></p>
+          <p>{{ acceso.receptor_nombre }} ({{ acceso.receptor_rut }})</p>
+        </div>
+      </ng-container>
+
+      <!-- BOTÓN VER ENLACE -->
+      <ion-button 
+        color="primary" 
+        expand="block"
+        [href]="acceso.share_url" 
+        target="_blank"
+      >
+        Ver enlace público
+      </ion-button>
+
+    </div>
+
+  </ng-container>
+
+</ion-content>

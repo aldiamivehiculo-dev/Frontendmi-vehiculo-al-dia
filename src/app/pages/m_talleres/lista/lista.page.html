@@ -1,0 +1,139 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Talleres Cercanos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+
+  <!-- MAPA -->
+  <div id="map"></div>
+
+  <!-- BOTÓN: REFRESCAR UBICACIÓN -->
+  <ion-fab vertical="top" horizontal="end" slot="fixed" class="fab-refresh">
+    <ion-fab-button color="primary" (click)="refrescarUbicacion()">
+      <ion-icon name="refresh-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  
+  <ion-fab vertical="top" horizontal="end" slot="fixed" class="fab-mypos">
+    <ion-fab-button color="secondary" (click)="volverMiUbicacion()">
+      <ion-icon name="locate-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- BOTTOM SHEET -->
+  <!-- BOTTOM SHEET -->
+<div
+  #sheet
+  class="sheet"
+  [class.sheet-expanded]="isExpanded"
+  (touchstart)="onTouchStart($event)"
+  (touchmove)="onTouchMove($event)"
+  (touchend)="onTouchEnd()"
+>
+
+    <!-- HANDLE -->
+    <div class="sheet-handle" (click)="toggleSheet()">
+      <div class="handle-bar"></div>
+      <p class="sheet-title">
+        {{ talleres.length }} talleres cerca de ti
+      </p>
+    </div>
+
+    <div class="sheet-content">
+
+      <!-- ========================= -->
+      <!-- 🔥 VISTA DEL TALLER SELECCIONADO -->
+      <!-- ========================= -->
+      <div *ngIf="tallerSeleccionado" class="taller-detalle">
+
+        <h2 class="det-nombre">{{ tallerSeleccionado.name }}</h2>
+
+        <!-- rating -->
+        <p class="det-rating" *ngIf="tallerSeleccionado.rating">
+          ⭐ {{ tallerSeleccionado.rating }}
+          <span *ngIf="tallerSeleccionado.user_ratings_total">
+            ({{ tallerSeleccionado.user_ratings_total }})
+          </span>
+        </p>
+
+        <!-- distancia -->
+        <p class="det-distancia">
+          📏 A {{ tallerSeleccionado.distancia }} km de tu ubicación
+        </p>
+
+        <p class="det-dir">📍 {{ tallerSeleccionado.vicinity }}</p>
+
+        <p *ngIf="tallerSeleccionado.opening_hours?.open_now !== undefined">
+          <span 
+            class="estado" 
+            [class.open]="tallerSeleccionado.opening_hours.open_now"
+            [class.closed]="!tallerSeleccionado.opening_hours.open_now"
+          >
+            {{ tallerSeleccionado.opening_hours.open_now ? "Abierto ahora" : "Cerrado" }}
+          </span>
+        </p>
+
+        <!-- Botones -->
+        <ion-button expand="block" color="primary" (click)="navegar(tallerSeleccionado)">
+          VER EN GOOGLE MAPS
+        </ion-button>
+
+        <ion-button expand="block" fill="clear" color="medium" (click)="volverLista()">
+          VOLVER A LA LISTA
+        </ion-button>
+
+      </div>
+
+      <!-- ========================= -->
+      <!-- 🔥 LISTA NORMAL -->
+      <!-- ========================= -->
+      <ion-list *ngIf="!tallerSeleccionado">
+
+        <ion-item
+          class="taller-item"
+          *ngFor="let t of talleres"
+          (click)="seleccionarTaller(t)"
+        >
+          <ion-label>
+
+            <h2 class="taller-name">{{ t.name }}</h2>
+
+            <p class="taller-rating" *ngIf="t.rating">
+              ⭐ {{ t.rating }} ({{ t.user_ratings_total || 0 }})
+            </p>
+
+            <!-- distancia -->
+            <p class="taller-distancia">
+              📏 {{ t.distancia }} km
+            </p>
+
+            <p class="taller-dir">📍 {{ t.vicinity }}</p>
+
+          </ion-label>
+
+          <ion-button fill="clear" (click)="navegar(t); $event.stopPropagation()">
+            <ion-icon name="navigate-outline"></ion-icon>
+          </ion-button>
+
+        </ion-item>
+
+      </ion-list>
+
+      <!-- LOADING -->
+      <div class="empty" *ngIf="cargando">
+        Buscando talleres cercanos...
+      </div>
+
+      <!-- SIN RESULTADOS -->
+      <div class="empty" *ngIf="!cargando && talleres.length === 0">
+        No se encontraron talleres cerca 😕
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

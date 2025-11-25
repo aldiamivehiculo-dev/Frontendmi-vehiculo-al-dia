@@ -1,0 +1,30 @@
+.fiscalizador-home {
+  --background: linear-gradient(180deg, #0d133c, #1a237e);
+
+  .header {
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+
+    h1 {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    p {
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+  }
+
+  .actions {
+    padding: 20px;
+
+    ion-button {
+      margin-bottom: 18px;
+      font-size: 18px;
+      --border-radius: 14px;
+      height: 60px;
+    }
+  }
+}

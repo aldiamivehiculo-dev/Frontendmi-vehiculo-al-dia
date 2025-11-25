@@ -1,0 +1,144 @@
+/* --------------------------
+   FONDO
+--------------------------- */
+.login-background {
+  --background: linear-gradient(to bottom, #e6e7ec, #c8c9d2);
+}
+
+/* --------------------------
+   CONTENEDOR PRINCIPAL
+--------------------------- */
+.center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60px;
+}
+
+/* --------------------------
+   ICONO SUPERIOR
+--------------------------- */
+.icon-wrapper {
+  background: #2f6bff;
+  padding: 18px;
+  border-radius: 15px;
+}
+.car-icon {
+  font-size: 32px;
+  color: white;
+}
+
+/* --------------------------
+   TITULOS
+--------------------------- */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f1f1f;
+  text-align: center;
+  margin-top: 12px;
+}
+.subtitle {
+  font-size: 14px;
+  color: #5a5a5a;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* --------------------------
+   TARJETA FORMULARIO
+--------------------------- */
+.login-card {
+  width: 85%;
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* --------------------------
+   LABELS
+--------------------------- */
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* --------------------------
+   INPUTS
+--------------------------- */
+.input-item {
+  border: 1px solid #d5d5d5;
+  border-radius: 10px;
+  padding-left: 8px;
+  margin-bottom: 18px;
+
+  --background: #ffffff !important;
+  --placeholder-color: #777;
+}
+
+ion-input {
+  color: #000 !important; /* texto visible */
+  --color: #000;
+  caret-color: #000;       /* cursor visible (ANDROID FIX) */
+}
+
+ion-input::part(text) {
+  color: #000 !important;
+}
+
+ion-input::part(placeholder) {
+  color: #777 !important;
+}
+
+/* --------------------------
+   BOTÓN DE LOGIN
+--------------------------- */
+.login-btn {
+  margin-top: 10px;
+  --background: #2362ff;
+  --border-radius: 10px;
+  font-weight: 600;
+  height: 45px;
+}
+
+/* --------------------------
+   TEXTO INFERIOR
+--------------------------- */
+.register-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #5a5a5a;
+}
+
+.register-btn {
+  font-weight: 600;
+  color: #1c4dff;
+}
+
+/* --------------------------
+   ESTILOS PARA PC
+--------------------------- */
+@media (min-width: 1024px) {
+  ion-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .center-container {
+    width: 420px;
+    padding-top: 0;
+    gap: 12px;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 35px;
+  }
+}

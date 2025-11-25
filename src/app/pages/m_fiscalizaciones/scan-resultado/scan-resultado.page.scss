@@ -1,0 +1,97 @@
+.resultado-bg {
+  --background: #0a0f33;
+  color: white;
+}
+
+/* CONTENEDOR */
+.contenedor {
+  padding: 20px;
+}
+
+/* LOADING */
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.loading p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* ERROR */
+.error-box {
+  background: #ff4d4d;
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* TÍTULO */
+.titulo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+/* TARJETA DEL VEHICULO */
+.vehiculo-card {
+  background: #18204b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.vehiculo-card .patente {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ADVERTENCIAS */
+.warn-box {
+  background: #ffbf00;
+  color: black;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* SUBTITULO DOCUMENTOS */
+.subtitulo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+
+/* CONTENEDOR DE DOCUMENTOS */
+.docs-container {
+  display: grid;
+  gap: 15px;
+}
+
+/* TARJETAS DE DOCUMENTOS */
+.doc-card {
+  background: #1e2a6e;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.doc-card h4 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* BOTÓN VOLVER */
+.volver-btn {
+  margin-top: 30px;
+}

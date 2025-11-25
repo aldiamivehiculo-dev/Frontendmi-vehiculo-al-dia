@@ -1,0 +1,81 @@
+<ion-content class="login-background">
+
+  <div class="center-container">
+
+    <!-- ICONO -->
+    <div class="icon-wrapper">
+      <ion-icon class="car-icon" name="person-add-outline"></ion-icon>
+    </div>
+
+    <!-- TITULOS -->
+    <h1 class="title">Crear Cuenta</h1>
+    <p class="subtitle">Completa tus datos para registrarte</p>
+
+    <!-- TARJETA -->
+    <div class="login-card">
+
+      <!-- NOMBRE -->
+      <label class="label">Nombre</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="text" placeholder="Tu nombre" [(ngModel)]="nombre"></ion-input>
+      </ion-item>
+
+      <!-- APELLIDOS -->
+      <label class="label">Apellidos</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="text" placeholder="Tus apellidos" [(ngModel)]="apellidos"></ion-input>
+      </ion-item>
+
+      <!-- RESIDENCIA -->
+      <label class="label">Residencia</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="text" placeholder="Ej: Maipú, Santiago" [(ngModel)]="residencia"></ion-input>
+      </ion-item>
+
+      <!-- FECHA DE NACIMIENTO -->
+      <label class="label">Fecha de Nacimiento</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="date" [(ngModel)]="fecha_nacimiento"></ion-input>
+      </ion-item>
+
+      <!-- TELÉFONO -->
+      <label class="label">Teléfono</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="number" placeholder="Ej: 987654321" [(ngModel)]="telefono"></ion-input>
+      </ion-item>
+
+      <!-- EMAIL -->
+      <label class="label">Correo Electrónico</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="email" placeholder="ejemplo@mail.com" [(ngModel)]="email"></ion-input>
+      </ion-item>
+
+      <!-- RUT -->
+      <label class="label">RUT</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="text" placeholder="12345678-9" [(ngModel)]="rut"></ion-input>
+      </ion-item>
+
+      <!-- CONTRASEÑA -->
+      <label class="label">Contraseña</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input type="password" placeholder="Mínimo 6 caracteres" [(ngModel)]="password"></ion-input>
+      </ion-item>
+
+      <!-- BOTÓN REGISTRAR -->
+      <ion-button expand="block" class="login-btn" (click)="registrar()">
+        Crear Cuenta
+      </ion-button>
+
+      <p class="register-text">
+        ¿Ya tienes cuenta?
+        <ion-button fill="clear" class="register-btn" (click)="goToLogin()">
+          Iniciar sesión
+        </ion-button>
+      </p>
+
+    </div>
+
+  </div>
+
+</ion-content>

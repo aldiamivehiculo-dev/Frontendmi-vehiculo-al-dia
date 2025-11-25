@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis Vehículos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="list-background">
+
+  <!-- BOTÓN AGREGAR -->
+  <ion-button expand="block" class="btn-agregar" (click)="irAgregar()">
+    + AGREGAR VEHÍCULO
+  </ion-button>
+
+  <!-- LISTA DE VEHÍCULOS -->
+  <div *ngFor="let v of vehiculos" class="vehiculo-card" (click)="irDetalle(v.id)">
+
+    <div class="vehiculo-icon">
+      <ion-icon name="car-outline"></ion-icon>
+    </div>
+
+    <div class="vehiculo-info">
+      <h3>{{ v.alias || v.patente }}</h3>
+      <p><strong>Patente:</strong> {{ v.patente }}</p>
+      <p *ngIf="v.marca"><strong>Marca:</strong> {{ v.marca }}</p>
+      <p *ngIf="v.modelo"><strong>Modelo:</strong> {{ v.modelo }}</p>
+    </div>
+
+  </div>
+
+</ion-content>

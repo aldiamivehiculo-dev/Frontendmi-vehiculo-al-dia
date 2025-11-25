@@ -1,0 +1,51 @@
+/* Fondo igual al login */
+.home-background {
+  --background: linear-gradient(to bottom, #e6e7ec, #c8c9d2);
+}
+
+/* Contenedor General */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 25px;
+}
+
+/* Tarjetas */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 28px 10px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+
+/* Íconos */
+.card ion-icon {
+  font-size: 42px;
+  color: #2362ff;
+  margin-bottom: 8px;
+}
+
+/* Texto */
+.card p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Pantallas grandes: 3 columnas */
+@media (min-width: 900px) {
+  .dashboard-container {
+    max-width: 900px;
+    margin: auto;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

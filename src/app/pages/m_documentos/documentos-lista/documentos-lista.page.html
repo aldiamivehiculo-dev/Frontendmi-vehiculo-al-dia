@@ -1,0 +1,116 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Documentos - {{ patente }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="container">
+
+    <!-- PERMISO DE CIRCULACIÓN -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Permiso de Circulación</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ng-container *ngIf="documentos.pc; else noPc">
+          <p>Vence: {{ documentos.pc.fecha_vencimiento }}</p>
+
+          <p>
+            Estado:
+            <span *ngIf="documentos.pc.fecha_vencimiento >= today" style="color: #00ff00;">● Activo</span>
+            <span *ngIf="documentos.pc.fecha_vencimiento < today" style="color: #ff3b30;">● Vencido</span>
+          </p>
+
+          <ion-button expand="block" color="medium"
+            (click)="abrirDocumento(documentos.pc.id)">
+            Ver Documento
+          </ion-button>
+        </ng-container>
+
+        <ng-template #noPc>
+          <p>No hay Permiso de Circulación subido.</p>
+          <ion-button expand="block" color="success" (click)="subirNuevo('pc')">
+            Subir PC
+          </ion-button>
+        </ng-template>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- SOAP -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>SOAP</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ng-container *ngIf="documentos.so; else noSo">
+
+          <p>Vence: {{ documentos.so.fecha_vencimiento }}</p>
+
+          <p>
+            Estado:
+            <span *ngIf="documentos.so.fecha_vencimiento >= today" style="color: #00ff00;">● Vigente</span>
+            <span *ngIf="documentos.so.fecha_vencimiento < today" style="color: #ff3b30;">● Vencido</span>
+          </p>
+
+          <ion-button expand="block" color="medium"
+            (click)="abrirDocumento(documentos.so.id)">
+            Ver Documento
+          </ion-button>
+
+        </ng-container>
+
+        <ng-template #noSo>
+          <p>No hay SOAP subido.</p>
+          <ion-button expand="block" color="success"
+            (click)="subirNuevo('so')">
+            Subir SOAP
+          </ion-button>
+        </ng-template>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- REVISION TECNICA -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Revisión Técnica</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ng-container *ngIf="documentos.rt; else noRt">
+          <p>Vence: {{ documentos.rt.fecha_vencimiento }}</p>
+
+          <p>
+            Estado:
+            <span *ngIf="documentos.rt.fecha_vencimiento >= today" style="color: #00ff00;">● Vigente</span>
+            <span *ngIf="documentos.rt.fecha_vencimiento < today" style="color: #ff3b30;">● Vencido</span>
+          </p>
+
+          <ion-button expand="block" color="medium"
+            (click)="abrirDocumento(documentos.rt.id)">
+            Ver Documento
+          </ion-button>
+        </ng-container>
+
+        <ng-template #noRt>
+          <p>No hay RT subida.</p>
+          <ion-button expand="block" color="success"
+            (click)="subirNuevo('rt')">
+            Subir RT
+          </ion-button>
+        </ng-template>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

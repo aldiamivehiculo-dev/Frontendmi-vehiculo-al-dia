@@ -1,0 +1,86 @@
+.fondo {
+  --background: linear-gradient(135deg, #0b1425, #1e2a47);
+}
+
+/* TARJETA */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.35);
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* QR */
+.qr-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.qr-img {
+  width: 220px;
+  height: 220px;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px;
+}
+
+/* ESTADO */
+.estado {
+  margin-top: 10px;
+  padding: 6px 14px;
+  font-weight: bold;
+  color: white;
+  border-radius: 20px;
+  display: inline-block;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.estado.vigente {
+  background: #2ecc71;
+}
+
+.estado.expirado {
+  background: #e67e22;
+}
+
+.estado.revocado {
+  background: #e74c3c;
+}
+
+/* PATENTE */
+.patente {
+  margin-top: 18px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* DATOS */
+.dato {
+  margin-top: 8px;
+  color: #ddd;
+  font-size: 1rem;
+}
+
+/* PRÉSTAMO */
+.prestamo-box {
+  background: rgba(255,255,255,0.1);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 14px 0;
+  color: #fff;
+}
+  
+/* LOADING */
+.loading {
+  color: #fff;
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 25px;
+}

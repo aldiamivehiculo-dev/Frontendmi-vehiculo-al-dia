@@ -1,0 +1,49 @@
+.hist-bg {
+  --background: #0a0f33;
+  color: white;
+}
+
+.contenedor {
+  padding: 20px;
+}
+
+.titulo {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card {
+  background: #18204b;
+  padding: 15px;
+  border-radius: 12px;
+  color: white;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #4da3ff;
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 16px;
+  color: #ccc;
+}
+
+.btn-volver {
+  margin-top: 25px;
+}

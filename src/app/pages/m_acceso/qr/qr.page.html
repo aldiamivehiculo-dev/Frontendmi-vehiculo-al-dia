@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Generar QR</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Selección de vehículo -->
+  <ion-item>
+    <ion-label>Vehículo</ion-label>
+    <ion-select [(ngModel)]="vehiculoSeleccionado">
+      <ion-select-option 
+        *ngFor="let v of vehiculos" 
+        [value]="v.id">
+        {{ v.patente }} - {{ v.alias }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- Horas -->
+  <ion-item>
+    <ion-label position="floating">Duración (horas)</ion-label>
+    <ion-input type="number" [(ngModel)]="hours"></ion-input>
+  </ion-item>
+
+  <!-- Switch préstamo -->
+  <ion-item>
+    <ion-label>¿Es préstamo?</ion-label>
+    <ion-toggle [(ngModel)]="is_prestamo"></ion-toggle>
+  </ion-item>
+
+  <!-- Datos préstamo -->
+  <div *ngIf="is_prestamo">
+    <ion-item>
+      <ion-label position="floating">Nombre receptor</ion-label>
+      <ion-input [(ngModel)]="receptor_nombre"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">RUT receptor</ion-label>
+      <ion-input [(ngModel)]="receptor_rut"></ion-input>
+    </ion-item>
+  </div>
+
+  <!-- BOTÓN GENERAR -->
+  <ion-button expand="block" color="primary" (click)="generarQR()" [disabled]="loading">
+    {{ loading ? 'Generando...' : 'Generar QR' }}
+  </ion-button>
+
+  <!-- ========================= -->
+  <!-- QR GENERADO -->
+  <!-- ========================= -->
+
+  <div *ngIf="qrGenerado" class="qr-container">
+    <h2>Código QR generado</h2>
+
+    <!-- Imagen QR → escaneable -->
+    <img [src]="'data:image/png;base64,' + qrGenerado.qr_base64" class="qr-img">
+
+    <p><strong>Token:</strong> {{ qrGenerado.token }}</p>
+    <p><strong>Expira:</strong> {{ qrGenerado.expires_at | date:'short' }}</p>
+
+    <!-- BOTÓN PARA VER LA PÁGINA BONITA DEL QR -->
+    <ion-button
+      color="medium"
+      fill="outline"
+      [href]="qrGenerado.frontend_url"
+      target="_blank">
+      Ver enlace público
+    </ion-button>
+
+    <!-- ========================= -->
+    <!-- COMPARTIR / COPIAR -->
+    <!-- ========================= -->
+    <div class="share-box">
+
+      <h3>Compartir enlace</h3>
+
+      <ion-item>
+        <ion-label>{{ qrGenerado.frontend_url }}</ion-label>
+      </ion-item>
+
+      <ion-button color="primary" expand="block" (click)="compartir()">
+        Compartir acceso
+      </ion-button>
+
+      <ion-button color="secondary" expand="block" (click)="copiar(qrGenerado.frontend_url)">
+        Copiar enlace
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

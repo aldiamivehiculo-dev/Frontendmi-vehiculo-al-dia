@@ -1,0 +1,41 @@
+.login-fiscalizador {
+  --background: linear-gradient(to bottom, #1a237e, #0d133c);
+
+  .header {
+    text-align: center;
+    margin-top: 40px;
+    color: white;
+
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    p {
+      opacity: 0.8;
+    }
+  }
+
+  .form-box {
+    margin-top: 50px;
+    padding: 20px;
+
+    ion-input {
+      margin-bottom: 18px;
+      --highlight-color-focused: #3949ab;
+      --color: white;
+    }
+
+    ion-button {
+      margin-top: 10px;
+      --background: #3949ab;
+    }
+
+    .error {
+      margin-top: 15px;
+      text-align: center;
+      color: #ff5252;
+      font-weight: bold;
+    }
+  }
+}

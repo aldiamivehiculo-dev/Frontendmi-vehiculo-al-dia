@@ -1,0 +1,60 @@
+<ion-content class="login-background">
+
+  <div class="center-container">
+
+    <!-- ICONO SUPERIOR -->
+    <div class="icon-wrapper">
+      <ion-icon class="car-icon" name="car-outline"></ion-icon>
+    </div>
+
+    <!-- TITULOS -->
+    <h1 class="title">Iniciar Sesión</h1>
+    <p class="subtitle">Accede a tu cuenta</p>
+
+    <!-- TARJETA FORMULARIO -->
+    <div class="login-card">
+
+      <!-- EMAIL -->
+      <label class="label">Correo</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input
+          name="email"
+          placeholder="Ej: usuario@gmail.com"
+          type="email"
+          [(ngModel)]="email">
+        </ion-input>
+      </ion-item>
+
+      <!-- CONTRASEÑA -->
+      <label class="label">Contraseña</label>
+      <ion-item class="input-item" lines="none">
+        <ion-input
+          name="password"
+          placeholder="Contraseña"
+          type="password"
+          [(ngModel)]="password">
+        </ion-input>
+      </ion-item>
+
+      <!-- BOTÓN LOGIN -->
+      <ion-button 
+  expand="block" 
+  class="login-btn" 
+  type="button" 
+  (click)="login()">
+  Iniciar Sesión
+</ion-button>
+
+
+      <!-- BOTÓN TIPO ENLACE -->
+      <p class="register-text">
+        ¿No tienes cuenta?
+        <ion-button fill="clear" class="register-btn" (click)="goToRegister()">
+          Crear cuenta
+        </ion-button>
+      </p>
+
+    </div>
+  </div>
+
+</ion-content>

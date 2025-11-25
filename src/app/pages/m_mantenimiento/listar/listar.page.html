@@ -1,0 +1,64 @@
+<ion-header translucent="true">
+  <ion-toolbar color="primary">
+    <ion-title>Mantenimientos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+
+  <!-- SI NO HAY MANTENIMIENTOS -->
+  <div *ngIf="mantenimientos.length === 0" class="empty-state">
+    <ion-icon name="construct-outline" class="empty-icon"></ion-icon>
+    <h2>No hay mantenimientos registrados</h2>
+    <p>Agrega tu primer mantenimiento para este vehículo.</p>
+  </div>
+
+  <!-- LISTA DE MANTENIMIENTOS -->
+  <ion-list *ngIf="mantenimientos.length > 0">
+    <ion-card *ngFor="let m of mantenimientos" class="card-mant">
+
+      <ion-card-content>
+
+        <div class="row">
+          <strong>Fecha:</strong>
+          <span>{{ m.fecha | date:'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="row">
+          <strong>Kilometraje:</strong>
+          <span>{{ m.kilometraje }} km</span>
+        </div>
+
+        <div class="row">
+          <strong>Costo:</strong>
+          <span>${{ m.costo }}</span>
+        </div>
+
+        <div class="row desc">
+          <strong>Descripción:</strong>
+          <p>{{ m.descripcion }}</p>
+        </div>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <div class="actions">
+          <ion-button fill="clear" color="warning" (click)="editarMantenimiento(m.id)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+
+          <ion-button fill="clear" color="danger" (click)="eliminarMantenimiento(m.id)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- BOTÓN FLOTANTE PARA AGREGAR -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="agregarMantenimiento()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
