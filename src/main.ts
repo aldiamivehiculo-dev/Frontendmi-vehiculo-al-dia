@@ -15,7 +15,7 @@ bootstrapApplication(AppComponent, {
     provideRouter(routes),
     provideIonicAngular(),
 
-    // ⬇⬇⬇ AQUI ESTA EL STORAGE ⬇⬇⬇
+    //AQUI ESTA EL STORAG
     importProvidersFrom(IonicStorageModule.forRoot()),
 
     importProvidersFrom(HttpClientModule),

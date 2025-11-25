@@ -20,14 +20,14 @@ export class ScanPage {
   async startScan() {
     this.mensaje = '';
 
-    // 1) Verificar si hay cámara
+    //Verificar si hay cámara
     const hasPermission = await BarcodeScanner.requestPermissions();
     if (!hasPermission.camera) {
       this.mensaje = "Permiso de cámara denegado.";
       return;
     }
 
-    // 2) Iniciar escaneo
+    //Iniciar escaneo
     const result = await BarcodeScanner.scan();
 
     if (result?.barcodes?.length > 0) {
@@ -35,7 +35,7 @@ export class ScanPage {
 
       console.log("TOKEN ESCANEADO:", token);
 
-      // 3) Navegación al resultado
+      //Navegación al resultado
       this.router.navigate(['/fiscalizador/scan-resultado', token]);
 
     } else {

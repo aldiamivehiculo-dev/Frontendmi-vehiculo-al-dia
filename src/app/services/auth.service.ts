@@ -22,31 +22,23 @@ export class AuthService {
     this._storage = await this.storage.create();
   }
 
-  // --------------------------------------
   // LOGIN
-  // --------------------------------------
   login(email: string, password: string) {
     return this.http.post(`${this.baseUrl}/login/`, { email, password });
   }
 
-  // --------------------------------------
   // GUARDAR TOKEN
-  // --------------------------------------
   async saveToken(access: string, refresh: string) {
     await this._storage?.set('access', access);
     await this._storage?.set('refresh', refresh);
   }
 
-  // --------------------------------------
   // OBTENER TOKEN
-  // --------------------------------------
   async getToken(): Promise<string | null> {
     return await this._storage?.get('access') || null;
   }
 
-  // --------------------------------------
   // ELIMINAR TOKEN
-  // --------------------------------------
   async logout() {
     await this._storage?.remove('access');
     await this._storage?.remove('refresh');

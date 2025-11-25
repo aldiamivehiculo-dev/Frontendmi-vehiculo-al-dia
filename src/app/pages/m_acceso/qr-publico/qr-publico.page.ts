@@ -29,17 +29,14 @@ export class QrPublicoPage implements OnInit {
     private accesoService: AccesoService
   ) {}
 
-  // ======================================================
   // INICIO → obtener token desde /qr-publico/:token
-  // ======================================================
   ngOnInit() {
     this.token = this.route.snapshot.paramMap.get('token')!;
     this.cargarInfoPublica();
   }
 
-  // ======================================================
+
   // CARGA LA INFO PÚBLICA QUE DA EL BACKEND
-  // ======================================================
   cargarInfoPublica() {
     this.accesoService.obtenerInfoPorToken(this.token).subscribe({
       next: (res: any) => {
@@ -57,9 +54,7 @@ export class QrPublicoPage implements OnInit {
     });
   }
 
-  // ======================================================
   // ESTADO DEL ACCESO
-  // ======================================================
   estadoTexto() {
     if (!this.data) return "";
 

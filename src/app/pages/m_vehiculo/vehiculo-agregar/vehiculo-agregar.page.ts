@@ -33,9 +33,7 @@ export class VehiculoAgregarPage {
     private router: Router
   ) {}
 
-  // -------------------------------------------------------
-  // 🔍 Paso 1 — Verificar patente
-  // -------------------------------------------------------
+  //  Paso 1 — Verificar patente
   async verificarPatente() {
     if (!this.patente.trim()) {
       this.mensaje('Ingresa una patente válida', 'danger');
@@ -52,14 +50,14 @@ export class VehiculoAgregarPage {
       next: async (resp: any) => {
         await loading.dismiss();
 
-        // 1️⃣ YA REGISTRADO POR UN USUARIO
+        //YA REGISTRADO POR UN USUARIO
         if (resp.status === 'registrado') {
           this.mensaje(resp.message, 'danger');
           this.mostrarCampos = false;
           return;
         }
 
-        // 2️⃣ EXISTE EN VEHICULODATA → AUTOCOMPLETAMOS
+        //EXISTE EN VEHICULODATA → AUTOCOMPLETAMOS
         if (resp.status === 'data') {
           this.marca = resp.marca;
           this.modelo = resp.modelo;
@@ -71,7 +69,7 @@ export class VehiculoAgregarPage {
           return;
         }
 
-        // 3️⃣ NUEVO → FORMULARIO VACÍO
+        // NUEVO → FORMULARIO VACÍO
         if (resp.status === 'nuevo') {
           this.mostrarCampos = true;
           this.mensaje('Patente no encontrada, completa los datos', 'warning');
@@ -85,9 +83,7 @@ export class VehiculoAgregarPage {
     });
   }
 
-  // -------------------------------------------------------
-  // 💾 Guardar vehículo
-  // -------------------------------------------------------
+  // Guardar vehículo
   async guardar() {
     if (!this.patente.trim()) {
       this.mensaje('Debes ingresar una patente', 'danger');

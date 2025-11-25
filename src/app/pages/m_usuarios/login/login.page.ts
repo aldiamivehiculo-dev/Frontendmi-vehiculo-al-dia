@@ -23,20 +23,19 @@ export class LoginPage {
     private toastController: ToastController
   ) {}
 
-  // -------------------------------------
-  // 🔥 LOGIN FUNCIONAL CON TOKEN + NAVEGACIÓN
-  // -------------------------------------
+ 
+  // LOGIN FUNCIONAL CON TOKEN + NAVEGACIÓN
   async login() {
 
     this.authService.login(this.email, this.password).subscribe({
       next: async (res: any) => {
 
-        // GUARDAR TOKEN 🔥
+        //GUARDAR TOKEN 
         await this.authService.saveToken(res.access, res.refresh);
 
         console.log("TOKEN GUARDADO:", await this.authService.getToken());
 
-        // MENSAJE DE ÉXITO
+        //MENSAJE DE ÉXITO
         const toast = await this.toastController.create({
           message: 'Inicio de sesión exitoso',
           duration: 1500,
@@ -44,13 +43,11 @@ export class LoginPage {
         });
         await toast.present();
 
-        // 🚀 NAVEGAR A HOME DEL USUARIO
+        //NAVEGAR A HOME DEL USUARIO
         this.router.navigate(['/tabs/home']);
       },
 
-      // -------------------------------------
       // MANEJO DE ERROR
-      // -------------------------------------
       error: async (err: any) => {
         const toast = await this.toastController.create({
           message: err.error?.detail || 'Credenciales incorrectas',

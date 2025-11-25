@@ -38,13 +38,12 @@ export class QrPage implements OnInit {
     private route: ActivatedRoute
   ) {}
 
-  // ======================================================
+  
   // INICIO DEL COMPONENTE
-  // ======================================================
   ngOnInit() {
     this.cargarVehiculos();
 
-    // SI VIENE viewQR → cargar QR PREVIO
+    //SI VIENE viewQR → cargar QR PREVIO
     this.route.queryParams.subscribe(params => {
       const id = params['viewQR'];
       if (id) {
@@ -53,9 +52,8 @@ export class QrPage implements OnInit {
     });
   }
 
-  // ======================================================
+  
   // CARGAR VEHÍCULOS DEL USUARIO
-  // ======================================================
   cargarVehiculos() {
     this.vehiculosService.listarVehiculos().subscribe(
       (res: any) => {
@@ -67,9 +65,8 @@ export class QrPage implements OnInit {
     );
   }
 
-  // ======================================================
+  
   // GENERAR QR NUEVO
-  // ======================================================
   generarQR() {
     if (!this.vehiculoSeleccionado) {
       alert('Selecciona un vehículo');
@@ -102,9 +99,7 @@ export class QrPage implements OnInit {
     );
   }
 
-  // ======================================================
   // CARGAR QR ANTIGUO (VENIMOS DESDE accesos-lista)
-  // ======================================================
   cargarQRExistente(uuid: string) {
     this.loading = true;
 
@@ -129,7 +124,7 @@ export class QrPage implements OnInit {
           qr_base64: null
         };
 
-        // Recreamos la imagen QR
+        //Recreamos la imagen QR
         this.qrService.generarQR({
           vehiculo_id: item.vehiculo,
           hours: 1, 
@@ -151,17 +146,13 @@ export class QrPage implements OnInit {
     );
   }
 
-  // ======================================================
   // COPIAR LINK AL PORTAPAPELES
-  // ======================================================
   copiar(texto: string) {
     navigator.clipboard.writeText(texto);
     alert("Enlace copiado al portapapeles");
   }
 
-  // ======================================================
   // COMPARTIR (MOVIL), COPIAR (PC)
-  // ======================================================
   compartir() {
     const url = this.qrGenerado?.share_url;
 
@@ -170,7 +161,6 @@ export class QrPage implements OnInit {
       return;
     }
 
-    // Web Share API
     if (navigator.share) {
       navigator.share({
         title: "Acceso temporal al vehículo",

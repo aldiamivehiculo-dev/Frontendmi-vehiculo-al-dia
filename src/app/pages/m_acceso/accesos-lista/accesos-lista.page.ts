@@ -13,7 +13,7 @@ import { AccesoService } from 'src/app/services/acceso.service';
   imports: [
     IonContent, IonHeader, IonTitle, IonToolbar,
     IonButton, CommonModule,
-    RouterModule   // ⭐ IMPORTANTE ⭐
+    RouterModule
   ]
 })
 export class AccesosListaPage implements OnInit {

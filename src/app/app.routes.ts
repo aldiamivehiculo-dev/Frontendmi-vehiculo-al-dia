@@ -2,18 +2,14 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
 
-  // ============================
   // RUTA INICIAL
-  // ============================
   {
     path: '',
     redirectTo: 'seleccionar-rol',
     pathMatch: 'full'
   },
 
-  // ============================
   // SELECTOR DE ROL
-  // ============================
   {
     path: 'seleccionar-rol',
     loadComponent: () =>
@@ -21,9 +17,7 @@ export const routes: Routes = [
         .then(m => m.SeleccionarRolPage)
   },
 
-  // ============================
   // LOGIN / REGISTRO (USUARIO)
-  // ============================
   {
     path: 'login',
     loadComponent: () =>
@@ -37,9 +31,8 @@ export const routes: Routes = [
         .then(m => m.RegistroPage)
   },
 
-  // ============================
+
   // TABS DEL USUARIO (HOME)
-  // ============================
   {
     path: 'tabs',
     loadComponent: () =>
@@ -147,9 +140,7 @@ export const routes: Routes = [
     ]
   },
 
-  // ===============================
   // QR PÚBLICO
-  // ===============================
   {
     path: 'qr-publico/:token',
     loadComponent: () =>
@@ -157,9 +148,7 @@ export const routes: Routes = [
         .then(m => m.QrPublicoPage)
   },
 
-  // ===============================
   // MÓDULO FISCALIZADOR
-  // ===============================
   {
     path: 'fiscalizador',
     children: [

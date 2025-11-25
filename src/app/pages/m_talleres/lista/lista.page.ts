@@ -40,9 +40,7 @@ export class ListaPage implements OnInit, AfterViewInit {
     this.obtenerUbicacion();
   }
 
-  // =====================================================
-  // 📍 OBTENER UBICACIÓN CON MÁXIMA PRECISIÓN
-  // =====================================================
+  // OBTENER UBICACIÓN CON MÁXIMA PRECISIÓN
   obtenerUbicacion() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -65,9 +63,8 @@ export class ListaPage implements OnInit, AfterViewInit {
     );
   }
 
-  // =====================================================
-  // 🗺️ CARGAR MAPA + MARCADOR DE USUARIO + CÍRCULO
-  // =====================================================
+  
+  // CARGAR MAPA + MARCADOR DE USUARIO + CÍRCULO
   cargarMapa(lat: number, lng: number, accuracy: number) {
     const mapEle = document.getElementById('map')!;
 
@@ -100,9 +97,8 @@ export class ListaPage implements OnInit, AfterViewInit {
     });
   }
 
-  // =====================================================
-  // 🔎 BUSCAR TALLERES (ORDENADOS POR DISTANCIA)
-  // =====================================================
+
+  // BUSCAR TALLERES (ORDENADOS POR DISTANCIA)
   buscarTalleres(lat: number, lng: number) {
     const service = new google.maps.places.PlacesService(this.map);
 
@@ -120,8 +116,7 @@ export class ListaPage implements OnInit, AfterViewInit {
         console.warn("NearbySearch sin resultados:", status);
         return;
       }
-
-      // ✓ Calcular distancia
+      // Calcular distancia
       results.forEach(r => {
         const dist = google.maps.geometry.spherical.computeDistanceBetween(
           new google.maps.LatLng(lat, lng),
@@ -130,19 +125,19 @@ export class ListaPage implements OnInit, AfterViewInit {
         r.distancia = dist; // en metros
       });
 
-      // ✓ Ordenar por distancia
+      //Ordenar por distancia
       results.sort((a, b) => a.distancia - b.distancia);
 
       this.talleres = results;
 
-      // ✓ Marcadores
+      //Marcadores
       this.agregarMarcadores(results);
     });
   }
 
-  // =====================================================
-  // 📌 MARCADORES DEL MAPA
-  // =====================================================
+
+  // MARCADORES DEL MAPA
+
   agregarMarcadores(talleres: any[]) {
     talleres.forEach(t => {
       const marker = new google.maps.Marker({
@@ -157,9 +152,8 @@ export class ListaPage implements OnInit, AfterViewInit {
     });
   }
 
-  // =====================================================
-  // 📌 ACCIONES DE TALLER
-  // =====================================================
+
+  // ACCIONES DE TALLER
   seleccionarTaller(t: any) {
     this.tallerSeleccionado = t;
     this.centrarEnTaller(t);
@@ -183,9 +177,8 @@ export class ListaPage implements OnInit, AfterViewInit {
     this.collapseSheet();
   }
 
-  // =====================================================
-  // 🔄 BOTONES EXTRA
-  // =====================================================
+
+  // BOTONES EXTRA
   refrescarUbicacion() {
     this.obtenerUbicacion();
   }
@@ -198,9 +191,7 @@ export class ListaPage implements OnInit, AfterViewInit {
     this.map.setZoom(17);
   }
 
-  // =====================================================
   // BOTTOM SHEET
-  // =====================================================
   setupSheetHeights() {
     const h = window.innerHeight;
 
@@ -232,9 +223,8 @@ export class ListaPage implements OnInit, AfterViewInit {
     sheet.style.top = `${top}px`;
   }
 
-  // =====================================================
+
   // GESTOS TOUCH (iOS / Android)
-  // =====================================================
   onTouchStart(ev: TouchEvent) {
     this.startY = ev.touches[0].clientY;
     this.currentY = parseFloat(this.sheetRef.nativeElement.style.top || '0');

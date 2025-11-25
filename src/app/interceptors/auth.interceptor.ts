@@ -30,7 +30,7 @@ export class AuthInterceptor implements HttpInterceptor {
           req = req.clone({
             setHeaders: {
               Authorization: `Bearer ${token}`
-              // NO AGREGAR Content-Type AQUÍ
+              
             }
           });
         }

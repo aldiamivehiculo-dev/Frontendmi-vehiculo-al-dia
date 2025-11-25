@@ -22,17 +22,17 @@ export class FiscalizadorService {
     return this.http.get<any[]>(`${this.base}/fiscalizaciones/${vehiculoId}/`);
   }
 
-  // 3) Registrar fiscalización
+  //Registrar fiscalización
   registrarFiscalizacion(token: string, data: any): Observable<any> {
     return this.http.post(`${this.base}/registrar/?token=${token}`, data);
   }
 
-  // 4) URL PDF documento fiscalizador
+  //URL PDF documento fiscalizador
   pdfUrl(docId: number): string {
     return `${this.base}/pdf/${docId}/`;
   }
 
-  // 5) Historial general del fiscalizador  ⭐ FALTABA
+  // 5) Historial general del fiscalizador  
   historialGeneral(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/historial/`);
 

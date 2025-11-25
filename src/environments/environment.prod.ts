@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: "http://127.0.0.1:8000"   // backend Django local
+  apiUrl: "https://web-production-057b0.up.railway.app" 
 };

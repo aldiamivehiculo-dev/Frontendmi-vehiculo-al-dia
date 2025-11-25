@@ -155,12 +155,12 @@ export class VehiculoDetallePage implements OnInit {
     this.router.navigate(['/tabs/vehiculos']);
   }
 
-  // 👉 BOTÓN DOCUMENTOS DEL VEHÍCULO
+  // BOTÓN DOCUMENTOS DEL VEHÍCULO
   irDocumentos() {
     this.router.navigate(['/tabs/documentos-lista', this.id]);
   }
 
-  // 👉 IR AL MÓDULO DE MANTENIMIENTOS
+  // IR AL MÓDULO DE MANTENIMIENTOS
   irMantenimientos() {
     this.router.navigate([`/tabs/mantenimientos/listar/${this.id}`]);
 }

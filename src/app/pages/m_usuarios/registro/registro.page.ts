@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
 })
 export class RegistroPage {
 
-  // CAMPOS DEL FORMULARIO
+  //CAMPOS DEL FORMULARIO
   rut: string = '';
   email: string = '';
   nombre: string = '';
@@ -33,9 +33,7 @@ export class RegistroPage {
     private router: Router
   ) {}
 
-  // -----------------------------------
   // REGISTRAR USUARIO
-  // -----------------------------------
   async registrar() {
     const loading = await this.loadingCtrl.create({
       message: 'Creando cuenta...',
@@ -87,9 +85,7 @@ export class RegistroPage {
     });
   }
 
-  // -----------------------------------
   // VOLVER AL LOGIN
-  // -----------------------------------
   goToLogin() {
     this.router.navigate(['/login']);
   }

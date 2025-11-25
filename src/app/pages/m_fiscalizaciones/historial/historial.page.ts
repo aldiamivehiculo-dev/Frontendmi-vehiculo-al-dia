@@ -31,9 +31,8 @@ export class HistorialPage implements OnInit {
     this.cargarHistorial();
   }
 
-  // ======================================================
-  // 🔵 CARGAR HISTORIAL DEL FISCALIZADOR
-  // ======================================================
+
+  // CARGAR HISTORIAL DEL FISCALIZADOR
   cargarHistorial() {
     this.cargando = true;
     this.errorMsg = null;
@@ -51,9 +50,8 @@ export class HistorialPage implements OnInit {
     });
   }
 
-  // ======================================================
-  // 🔵 BOTÓN VOLVER
-  // ======================================================
+
+  // BOTÓN VOLVER
   volver() {
     this.router.navigate(['/fiscalizador/home']);
   }

@@ -50,12 +50,12 @@ export class VehiculosPage implements OnInit {
     });
   }
 
-  // ➤ CORRECTO: agregar vehículo
+  // CORRECTO: agregar vehículo
   irAgregar() {
     this.router.navigate(['/tabs/vehiculo-agregar']);
   }
 
-  // ➤ CORRECTO: ver detalle de un vehículo
+  // CORRECTO: ver detalle de un vehículo
   irDetalle(id: number) {
     this.router.navigate([`/tabs/vehiculo/${id}`]);
   }
